@@ -56,10 +56,7 @@ public class PickIf<T> extends Mutator<T>
 	 */
 	public PickIf(Picker<? extends T> picker)
 	{
-		super(picker);
-		m_maxIteration = 10000;
-		m_rejected = new ArrayList<Integer>();
-		m_rejected.add(0);
+		this(picker, 10000);
 	}
 
 	/**
@@ -73,6 +70,8 @@ public class PickIf<T> extends Mutator<T>
 	{
 		super(picker);
 		m_maxIteration = max_iteration;
+		m_rejected = new ArrayList<Integer>();
+		m_rejected.add(0);
 	}
 
 	/**
@@ -113,7 +112,7 @@ public class PickIf<T> extends Mutator<T>
 		super.copyInto(m, with_state);
 		if (with_state)
 		{
-			m.m_rejected.addAll(m_rejected);
+			m.m_rejected = new ArrayList<Integer>(m_rejected);
 		}
 		
 	}
