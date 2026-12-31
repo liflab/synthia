@@ -66,7 +66,7 @@ public class StringPatternTest
 		string_patern.pick();
 		string_patern.pick();
 		StringPattern string_patern_copy = (StringPattern) string_patern.duplicate(true);
-		for (int i = 0; i < 10; i++)
+		for (int i = 2; i < names.length; i++)
 		{
 			Assertions.assertEquals(string_patern.pick(), string_patern_copy.pick());
 		}
@@ -84,7 +84,7 @@ public class StringPatternTest
 		Assertions.assertNotEquals(string_patern.pick(), string_patern_copy.pick());
 		string_patern.reset();
 		string_patern_copy.reset();
-		for (int i = 0; i < 10; i++)
+		for (int i = 0; i < names.length; i++)
 		{
 			Assertions.assertEquals(string_patern.pick(), string_patern_copy.pick());
 		}

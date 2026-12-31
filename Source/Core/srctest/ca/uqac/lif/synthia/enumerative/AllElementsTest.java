@@ -89,10 +89,11 @@ public class AllElementsTest
 	}
 
 	@Test
-	public void duplicateWithtState()
+	public void duplicateWithState()
 	{
-		AllElements<Integer> all_elements = new AllElements<Integer>(getList(),false,false);
-		for (int i = 0; i <= 10; i++)
+		List<Integer> values = getList();
+		AllElements<Integer> all_elements = new AllElements<Integer>(values, false, false);
+		for (int i = 0; i < values.size() - 1; i++)
 		{
 			all_elements.pick();
 		}
@@ -109,8 +110,9 @@ public class AllElementsTest
 	@Test
 	public void duplicateWithoutState()
 	{
-		AllElements<Integer> all_elements = new AllElements<Integer>(getList(),true,false);
-		for (int i = 0; i <= 10; i++)
+		List<Integer> values = getList();
+		AllElements<Integer> all_elements = new AllElements<Integer>(values, true, false);
+		for (int i = 0; i < values.size(); i++)
 		{
 			all_elements.pick();
 		}
@@ -123,10 +125,12 @@ public class AllElementsTest
 
 		all_elements.reset();
 
-		for (int i = 0; i <= 100 ; i++)
+		for (int i = 0; i < values.size(); i++)
 		{
 			Assert.assertEquals(all_elements.pick(), all_elements_copy.pick());
 		}
+		Assert.assertTrue(all_elements.isDone());
+		Assert.assertTrue(all_elements_copy.isDone());
 	}
 
 	@Test(expected = NoMoreElementException.class)
