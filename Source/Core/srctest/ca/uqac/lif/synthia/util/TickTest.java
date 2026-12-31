@@ -24,6 +24,9 @@ public class TickTest {
         double doubleTemp;
         Tick doubleTick=new Tick(doubleStart,doubleIncrement);
 
+        Assertions.assertEquals(intStart, intTick.pick().intValue());
+        Assertions.assertEquals(floatStart, floatTiok.pick().floatValue());
+        Assertions.assertEquals(doubleStart, doubleTick.pick().doubleValue());
         for(int i=0; i<100;i++){
             intTemp=intTick.pick().intValue();
             doubleTemp=doubleTick.pick().doubleValue();

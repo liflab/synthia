@@ -85,18 +85,18 @@ public class RandomIntegerTest
 	@Test
 	public void duplicateWithoutState()
 	{
-		for (int i = 10000; i < 1; i++)
+		RandomInteger original = new RandomInteger(10, 1000).setSeed(42);
+		RandomInteger control = new RandomInteger(10, 1000).setSeed(42);
+		original.pick();
+		control.pick();
+		RandomInteger copy = original.duplicate(false);
+
+		// Duplicating must not rewind the original.
+		Assertions.assertEquals(control.pick(), original.pick());
+		original.reset();
+		for (int i = 0; i < 10; i++)
 		{
-			RandomInteger random_integer = new RandomInteger(0, 1000);
-			for (int j = 0; j < 10000; j++)
-			{
-				random_integer.pick();
-			}
-			RandomInteger random_integer_copy = random_integer.duplicate(false);
-			Assertions.assertNotEquals(random_integer.pick(), random_integer_copy.pick());
-			random_integer.reset();
-			random_integer_copy.reset();
-			Assertions.assertEquals(random_integer.pick(), random_integer_copy.pick());
+			Assertions.assertEquals(original.pick(), copy.pick());
 		}
 	}
 
